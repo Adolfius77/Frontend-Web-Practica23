@@ -1,7 +1,7 @@
 <div class="encabezado">
   <div>
     <h1>Catálogo de clases</h1>
-    <p>Desde la API · Práctica 21</p>
+    <p>Desde la API · Práctica 23</p>
   </div>
   <a class="boton" routerLink="/clases/nueva">+ Nueva clase</a>
 </div>
@@ -44,10 +44,11 @@
           [activa]="clase.id === catalogo.seleccionada()?.id"
           (seleccionar)="catalogo.seleccionar($event)" />
       } @empty {
-        @if (catalogo.texto()){
-          <p class="vacio">No hay clases que coincidan con "{{ catalogo.texto() }}".</p>
+        @if (catalogo.texto()) {
+          <p class="vacio">Ninguna clase coincide con «{{ catalogo.texto() }}».</p>
+        } @else {
+          <p class="vacio">No hay clases con ese filtro.</p>
         }
-        <p class="vacio">No hay clases con ese filtro.</p>
       }
     </div>
 
